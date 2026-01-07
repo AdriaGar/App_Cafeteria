@@ -1,5 +1,6 @@
 package com.adrig.cafeteria.Sesion
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -22,6 +23,7 @@ class IniciarSesion : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentIniciarSesionBinding.inflate(inflater)
+        cargarSesion()
 
         binding.tvRegistro.setOnClickListener {
             findNavController().navigate(R.id.action_iniciarSesion_to_registrarse, null)
@@ -41,6 +43,7 @@ class IniciarSesion : Fragment() {
                         Toast.makeText(context, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                     }
                 }
+                guardarSesion()
             }
         }
 
@@ -56,5 +59,29 @@ class IniciarSesion : Fragment() {
 
         return false
     }
+
+    private fun guardarSesion() {
+        val prefs = requireContext()
+            .getSharedPreferences("sesion", Context.MODE_PRIVATE)
+
+        val recordar = binding.cbRecordar.isChecked
+
+        prefs.edit()
+            .putBoolean("logueado", recordar)
+            .putString("email", binding.etCorreo.text.toString())
+            .apply()
+    }
+
+    private fun cargarSesion() {
+        val prefs = requireContext()
+            .getSharedPreferences("sesion", Context.MODE_PRIVATE)
+
+        if (prefs.getBoolean("logueado", false)) {
+            val intent = Intent(requireContext(), Cafeteria::class.java)
+            startActivity(intent)
+        }
+    }
+
+
 
 }
