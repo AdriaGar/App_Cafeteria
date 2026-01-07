@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_comidas"
+        android:icon="@drawable/ic_comidas"
+        android:title="Comidas" />
+    <item
+        android:id="@+id/nav_bebidas"
+        android:icon="@drawable/ic_bebidas"
+        android:title="Bebidas" />
+    <item
+        android:id="@+id/nav_postres"
+        android:icon="@drawable/ic_postres"
+        android:title="Postres" />
+    <item
+        android:id="@+id/nav_cesta"
+        android:icon="@drawable/ic_cesta"
+        android:title="Cesta" />
+</menu>
