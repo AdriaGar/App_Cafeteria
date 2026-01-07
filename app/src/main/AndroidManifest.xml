@@ -12,14 +12,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Cafeteria" >
         <activity
-            android:name=".Cafeteria.Cafeteria"
+            android:name="com.adrig.cafeteria.Cafeteria.Cafeteria"
             android:exported="false" />
         <activity
-            android:name=".Sesion.Sesion"
+            android:name="com.adrig.cafeteria.Sesion.Sesion"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
-            android:exported="true" >
+            android:name="com.adrig.cafeteria.MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.App.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

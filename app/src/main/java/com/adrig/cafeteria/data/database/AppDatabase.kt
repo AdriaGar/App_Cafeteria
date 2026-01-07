@@ -5,10 +5,12 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [UsuarioEntity::class, ProductoEntity::class], version = 2)
+@Database(entities = [UsuarioEntity::class, ProductoEntity::class, CestaEntity::class], version = 3)
 abstract class AppDatabase : RoomDatabase(){
     abstract fun usuarioDao(): UsuarioDao
     abstract fun productoDao() : ProductoDao
+    abstract fun cestaDao(): CestaDao
+
     companion object {
         @Volatile private var INSTANCE:AppDatabase? = null
 
@@ -18,12 +20,12 @@ abstract class AppDatabase : RoomDatabase(){
                     context.applicationContext,
                     AppDatabase::class.java,
                     "cafeteria_db"
-                ).build()
+                ).fallbackToDestructiveMigration()
+                 .build()
 
                 INSTANCE = instance
                 instance
             }
         }
     }
-
 }

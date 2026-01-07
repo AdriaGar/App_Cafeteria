@@ -1,34 +1,54 @@
 package com.adrig.cafeteria.Cafeteria
 
-import ProductoAdapter
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.adrig.cafeteria.data.database.ProductoEntity
+import com.adrig.cafeteria.data.database.AppDatabase
 import com.adrig.cafeteria.databinding.FragmentPostresBinding
 
 class Postres : Fragment() {
 
-    lateinit var binding: FragmentPostresBinding
+    private lateinit var binding: FragmentPostresBinding
+    private lateinit var cafeteriaViewModel: CafeteriaViewModel
+    private lateinit var cestaViewModel: CestaViewModel
+    private lateinit var adapter: ProductoAdapter
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentPostresBinding.inflate(inflater)
+        binding = FragmentPostresBinding.inflate(inflater, container, false)
 
-        val productos = listOf(
-            ProductoEntity(9, "Tarta de queso", 4.50f, "Postres"),
-            ProductoEntity(10, "Brownie", 3.80f, "Postres"),
-            ProductoEntity(11, "Helado", 2.50f, "Postres")
-        )
+        val appDatabase = AppDatabase.getDatabase(requireContext())
+        val cafeteriaViewModelFactory = CafeteriaViewModelFactory(appDatabase.productoDao())
+        cafeteriaViewModel = ViewModelProvider(this, cafeteriaViewModelFactory)[CafeteriaViewModel::class.java]
 
+        val cestaViewModelFactory = CestaViewModelFactory(appDatabase.cestaDao())
+        cestaViewModel = ViewModelProvider(requireActivity(), cestaViewModelFactory)[CestaViewModel::class.java]
+
+        adapter = ProductoAdapter(emptyList()) { selectionCount ->
+            binding.btnAddToCart.isVisible = selectionCount > 0
+        }
         binding.rvProductos.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvProductos.adapter = ProductoAdapter(productos)
+        binding.rvProductos.adapter = adapter
+
+        cafeteriaViewModel.getProductosPorSeccion("Postres").observe(viewLifecycleOwner) {
+            adapter.actualizarProductos(it)
+        }
+
+        binding.btnAddToCart.setOnClickListener {
+            adapter.getSelectedItems().forEach {
+                cestaViewModel.agregarProducto(it)
+            }
+            adapter.clearSelection()
+            binding.btnAddToCart.isVisible = false
+        }
 
         return binding.root
     }
-
 }
