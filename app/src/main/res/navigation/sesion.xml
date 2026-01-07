@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sesion"
+    app:startDestination="@id/iniciarSesion">
+
+    <fragment
+        android:id="@+id/iniciarSesion"
+        android:name="com.adrig.cafeteria.Sesion.IniciarSesion"
+        android:label="fragment_iniciar_sesion"
+        tools:layout="@layout/fragment_iniciar_sesion" >
+        <action
+            android:id="@+id/action_iniciarSesion_to_registrarse"
+            app:destination="@id/registrarse" />
+    </fragment>
+    <fragment
+        android:id="@+id/registrarse"
+        android:name="com.adrig.cafeteria.Sesion.Registrarse"
+        android:label="fragment_registrarse"
+        tools:layout="@layout/fragment_registrarse" >
+        <action
+            android:id="@+id/action_registrarse_to_iniciarSesion"
+            app:destination="@id/iniciarSesion" />
+    </fragment>
+</navigation>
