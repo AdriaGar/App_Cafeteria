@@ -1,4 +1,4 @@
-package com.adrig.cafeteria.Cafeteria
+package com.adrig.cafeteria.cafeteria
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,16 +7,16 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.adrig.cafeteria.R
-import com.adrig.cafeteria.data.database.CestaEntity
+import com.adrig.cafeteria.data.database.CestaFirestore
 
 class CestaAdapter(
-    private var items: List<CestaEntity>,
+    private var items: List<CestaFirestore>,
     private val listener: OnItemInteractionListener
 ) : RecyclerView.Adapter<CestaAdapter.CestaViewHolder>() {
 
     interface OnItemInteractionListener {
-        fun onIncreaseQuantity(item: CestaEntity)
-        fun onDecreaseQuantity(item: CestaEntity)
+        fun onIncreaseQuantity(item: CestaFirestore)
+        fun onDecreaseQuantity(item: CestaFirestore)
     }
 
     inner class CestaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -50,7 +50,7 @@ class CestaAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    fun actualizarItems(nuevosItems: List<CestaEntity>) {
+    fun actualizarItems(nuevosItems: List<CestaFirestore>) {
         items = nuevosItems
         notifyDataSetChanged()
     }

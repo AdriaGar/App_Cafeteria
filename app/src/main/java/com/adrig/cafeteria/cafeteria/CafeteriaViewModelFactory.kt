@@ -1,4 +1,4 @@
-package com.adrig.cafeteria.Cafeteria
+package com.adrig.cafeteria.cafeteria
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider

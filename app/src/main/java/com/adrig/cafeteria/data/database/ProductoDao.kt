@@ -10,6 +10,9 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ProductoDao {
 
+    @Query("SELECT * FROM Producto")
+    fun getAll() : Flow<List<ProductoEntity>>
+
     @Insert
     suspend fun insert(producto : ProductoEntity)
 

@@ -1,32 +1,48 @@
 package com.adrig.cafeteria.Sesion
 
-import android.app.Application
-import android.util.Log
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.adrig.cafeteria.data.database.AppDatabase
-import com.adrig.cafeteria.data.database.UsuarioEntity
-import com.adrig.cafeteria.data.repository.UsuarioRepository
-import kotlinx.coroutines.Dispatchers
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.tasks.await
 
-class ViewModelRegistrarse  (application : Application) : AndroidViewModel(application){
-    private val db = AppDatabase.getDatabase(application)
-    private val usuarioRepo = UsuarioRepository(db.usuarioDao())
+class ViewModelRegistrarse : ViewModel() {
 
-    fun registrarUsuario(usuario: String, correo: String, contraseña: String, callback: (Boolean) -> Unit) {
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+
+    private val _authState = MutableStateFlow<AuthenticationState>(AuthenticationState.Idle)
+    val authState: StateFlow<AuthenticationState> = _authState
+
+    fun registrarse(email: String, password: String) {
         viewModelScope.launch {
             try {
-                usuarioRepo.insert(UsuarioEntity(correo, usuario, contraseña))
-                Log.d("DB", "Usuario insertado: $usuario / $correo")
-                withContext(Dispatchers.Main) { callback(true) }
+                _authState.value = AuthenticationState.Loading
+                auth.createUserWithEmailAndPassword(email, password).await()
+                _authState.value = AuthenticationState.Success
             } catch (e: Exception) {
-                Log.e("DB_ERROR", "Error al insertar usuario: ${e.localizedMessage}")
-                withContext(Dispatchers.Main) { callback(false) }
+                _authState.value = AuthenticationState.Error(e.message ?: "Error desconocido")
             }
         }
     }
 
+    fun iniciarSesion(email: String, password: String) {
+        viewModelScope.launch {
+            try {
+                _authState.value = AuthenticationState.Loading
+                auth.signInWithEmailAndPassword(email, password).await()
+                _authState.value = AuthenticationState.Success
+            } catch (e: Exception) {
+                _authState.value = AuthenticationState.Error(e.message ?: "Error desconocido")
+            }
+        }
+    }
+}
+
+sealed class AuthenticationState {
+    object Idle : AuthenticationState()
+    object Loading : AuthenticationState()
+    object Success : AuthenticationState()
+    data class Error(val message: String) : AuthenticationState()
 }

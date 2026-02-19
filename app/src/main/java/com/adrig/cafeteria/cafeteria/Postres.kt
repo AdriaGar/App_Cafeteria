@@ -1,4 +1,4 @@
-package com.adrig.cafeteria.Cafeteria
+package com.adrig.cafeteria.cafeteria
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,7 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.adrig.cafeteria.data.database.AppDatabase
+import com.adrig.cafeteria.data.repository.CestaRepository
+import com.adrig.cafeteria.data.repository.PedidosRepository
 import com.adrig.cafeteria.databinding.FragmentPostresBinding
+import com.google.protobuf.LazyStringArrayList.emptyList
+import kotlin.collections.emptyList
 
 class Postres : Fragment() {
 
@@ -28,7 +32,9 @@ class Postres : Fragment() {
         val cafeteriaViewModelFactory = CafeteriaViewModelFactory(appDatabase.productoDao())
         cafeteriaViewModel = ViewModelProvider(this, cafeteriaViewModelFactory)[CafeteriaViewModel::class.java]
 
-        val cestaViewModelFactory = CestaViewModelFactory(appDatabase.cestaDao())
+        val cestaRepository = CestaRepository()
+        val pedidosRepository = PedidosRepository()
+        val cestaViewModelFactory = CestaViewModelFactory(cestaRepository, pedidosRepository)
         cestaViewModel = ViewModelProvider(requireActivity(), cestaViewModelFactory)[CestaViewModel::class.java]
 
         adapter = ProductoAdapter(emptyList()) { selectionCount ->
@@ -37,8 +43,8 @@ class Postres : Fragment() {
         binding.rvProductos.layoutManager = LinearLayoutManager(requireContext())
         binding.rvProductos.adapter = adapter
 
-        cafeteriaViewModel.getProductosPorSeccion("Postres").observe(viewLifecycleOwner) {
-            adapter.actualizarProductos(it)
+        cafeteriaViewModel.getProductosPorSeccion("Postres").observe(viewLifecycleOwner) { productos ->
+            adapter.submitList(productos)
         }
 
         binding.btnAddToCart.setOnClickListener {

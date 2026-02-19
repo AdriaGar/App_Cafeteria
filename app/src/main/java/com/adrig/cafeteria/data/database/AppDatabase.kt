@@ -5,11 +5,10 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [UsuarioEntity::class, ProductoEntity::class, CestaEntity::class], version = 3)
+@Database(entities = [UsuarioEntity::class, ProductoEntity::class], version = 4)
 abstract class AppDatabase : RoomDatabase(){
     abstract fun usuarioDao(): UsuarioDao
     abstract fun productoDao() : ProductoDao
-    abstract fun cestaDao(): CestaDao
 
     companion object {
         @Volatile private var INSTANCE:AppDatabase? = null

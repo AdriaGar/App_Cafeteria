@@ -7,22 +7,22 @@
 
     <fragment
         android:id="@+id/bebidas"
-        android:name="com.adrig.cafeteria.Cafeteria.Bebidas"
+        android:name="com.adrig.cafeteria.cafeteria.Bebidas"
         android:label="fragment_bebidas"
         tools:layout="@layout/fragment_bebidas" />
     <fragment
         android:id="@+id/comidas"
-        android:name="com.adrig.cafeteria.Cafeteria.Comidas"
+        android:name="com.adrig.cafeteria.cafeteria.Comidas"
         android:label="fragment_comidas"
         tools:layout="@layout/fragment_comidas" />
     <fragment
         android:id="@+id/postres"
-        android:name="com.adrig.cafeteria.Cafeteria.Postres"
+        android:name="com.adrig.cafeteria.cafeteria.Postres"
         android:label="fragment_postres"
         tools:layout="@layout/fragment_postres" />
     <fragment
         android:id="@+id/cesta"
-        android:name="com.adrig.cafeteria.Cafeteria.Cesta"
+        android:name="com.adrig.cafeteria.cafeteria.Cesta"
         android:label="fragment_cesta"
         tools:layout="@layout/fragment_cesta" />
 </navigation>
